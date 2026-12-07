@@ -3,335 +3,489 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF7F2">
+<meta name="theme-color" content="#FFF8F3">
 <title>고고나영 | 4인 가족숙소 모음</title>
-<meta name="description" content="4인 가족이 진짜 갈 만한 숙소만 골라 소개해요. 아이 나이·지역·테마로 찾는 고고나영 숙소 모음.">
+<meta name="description" content="온 가족이 만족하는 숙소만 골라 소개해요. 숙소 번호·지역·특징으로 찾아보세요.">
 <meta name="robots" content="noindex,nofollow">
 <style>
   :root{
-    --bg:#FFF7F2;
+    --bg:#FFF8F3;
     --card:#FFFFFF;
-    --ink:#2A2320;
-    --ink-2:#6B5E57;
-    --ink-3:#9A8C84;
-    --line:#F0E3DA;
+    --ink:#241D19;
+    --ink-2:#6C5C53;
+    --ink-3:#A08F85;
+    --line:#F1E4DA;
     --brand:#E8663C;
-    --brand-deep:#C64E28;
-    --peach:#FFE6D8;
-    --cream:#FFF1E7;
-    --green:#2F6B5E;
-    --radius:18px;
-    --shadow:0 2px 10px rgba(120,72,45,.07), 0 10px 26px rgba(120,72,45,.05);
+    --brand-deep:#C2502A;
+    --peach:#FFE9DD;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(120,72,45,.04), 0 6px 18px rgba(120,72,45,.05);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
-    line-height:1.5;
-    word-break:keep-all;
-    -webkit-font-smoothing:antialiased;
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
   }
-  .wrap{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative}
+  .wrap{max-width:440px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:28px}
   a{color:inherit;text-decoration:none}
-  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 
-  /* 상단 대가성 고지 */
   .notice{
-    background:#3A2E28;color:#FFF3EA;
-    font-size:11px;line-height:1.45;letter-spacing:-.01em;
-    padding:8px 16px;text-align:center;
+    background:#3A2E28;color:#FFF3EA;font-size:10.5px;line-height:1.4;
+    letter-spacing:-.01em;padding:7px 14px;text-align:center;
   }
 
-  /* 브랜드 헤더 */
-  .hero{
-    padding:22px 20px 20px;
-    background:
-      radial-gradient(120% 90% at 85% -10%, #FFDCC6 0%, rgba(255,220,198,0) 60%),
-      linear-gradient(180deg,#FFEFE4 0%, var(--bg) 100%);
-    text-align:center;
-  }
+  /* 헤더 */
+  .hero{padding:20px 18px 14px;text-align:center}
   .avatar{
-    width:66px;height:66px;border-radius:50%;margin:0 auto 12px;
+    width:60px;height:60px;border-radius:50%;margin:0 auto 11px;
     background:linear-gradient(145deg,#FFD3BB,#F6A981);
-    display:flex;align-items:center;justify-content:center;
-    font-size:28px;
-    box-shadow:0 6px 16px rgba(198,78,40,.18);
-    border:2px solid #fff;
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    border:2px solid #fff;box-shadow:0 6px 16px rgba(198,78,40,.16);
   }
-  .brand{
-    font-size:26px;font-weight:800;letter-spacing:-.045em;margin:0 0 6px;
-  }
-  .tagline{font-size:13.5px;color:var(--ink-2);margin:0 0 10px;letter-spacing:-.01em}
-  .meta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
-  .meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .brand{font-size:25px;font-weight:800;letter-spacing:-.045em;margin:0 0 5px}
+  .tagline{font-size:13px;color:var(--ink-2);margin:0 0 9px;letter-spacing:-.02em}
+  .meta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--ink-3)}
+  .meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;letter-spacing:-.02em}
 
-  /* 핵심 액션 */
-  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:4px 16px 6px}
+  /* 바로가기 */
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 16px 0}
   .act{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    text-align:center;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:11px 6px;box-shadow:var(--shadow);
-    transition:transform .12s ease;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:11px 8px;box-shadow:var(--shadow);
+    font-size:12px;font-weight:700;letter-spacing:-.03em;text-align:center;
   }
-  .act:active{transform:scale(.98)}
-  .act .ico{font-size:18px;line-height:1}
-  .act .label{font-size:11px;font-weight:600;letter-spacing:-.03em;line-height:1.35}
-  .act .sub{display:block;font-size:9.5px;color:var(--ink-3);font-weight:400;margin-top:2px;letter-spacing:-.02em}
+  .act:active{transform:scale(.985)}
   .act.main{
-    grid-column:1 / -1;flex-direction:row;justify-content:flex-start;text-align:left;
-    gap:10px;padding:13px 15px;
-    background:linear-gradient(135deg,#E8663C,#F0834F);border-color:#F0834F;color:#fff;
+    grid-column:1 / -1;gap:9px;padding:13px 15px;
+    background:linear-gradient(135deg,#E8663C,#F0834F);border-color:#F0834F;
+    color:#fff;box-shadow:0 6px 18px rgba(232,102,60,.22);
   }
-  .act.main .ico{font-size:20px}
-  .act.main .label{font-size:13.5px;font-weight:700}
-  .act.main .sub{font-size:10.5px;color:#FFE7DB}
-  .act.dim{opacity:.72}
+  .act.main .ico{font-size:18px}
+  .act.main .label{display:flex;flex-direction:column;line-height:1.3;text-align:left}
+  .act.main .label b{font-size:13.5px;font-weight:800}
+  .act.main .label small{font-size:10.5px;font-weight:500;color:#FFE7DB;margin-top:1px}
+  .act .ico{font-size:15px}
 
-  /* 파트너십 / 추천 특가 */
-  .promo{padding:16px 16px 4px}
-  .promo-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 7px}
-  .promo-head h2{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;margin:0}
-  .slot{
-    position:relative;border-radius:var(--radius);padding:16px;color:#fff;
-    background:
-      radial-gradient(90% 120% at 100% 0%, rgba(255,255,255,.18), rgba(255,255,255,0) 55%),
-      linear-gradient(120deg,#2C5F55 0%,#1F4A42 100%);
-    box-shadow:0 8px 22px rgba(31,74,66,.22);
+  /* 검색 (스크롤해도 위에 붙음) */
+  .finder{
+    position:sticky;top:0;z-index:20;
+    padding:14px 16px 8px;
+    background:linear-gradient(180deg,var(--bg) 78%,rgba(255,248,243,0));
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   }
-  .slot .chip{
-    display:inline-block;font-size:10px;font-weight:700;letter-spacing:.02em;
-    background:#FFD166;color:#3A2E28;border-radius:6px;padding:3px 7px;margin-bottom:9px;
-  }
-  .slot h3{margin:0 0 4px;font-size:16.5px;letter-spacing:-.02em;line-height:1.35}
-  .slot p{margin:0 0 12px;font-size:11.5px;color:#D7E9E3;line-height:1.5}
-  .slot ul{margin:0 0 13px;padding:0;list-style:none;font-size:11.5px;color:#EAF5F1}
-  .slot li{padding-left:13px;position:relative;margin-bottom:3px}
-  .slot li:before{content:"·";position:absolute;left:3px;color:#8FC3B6}
-  .slot .go{
-    display:block;text-align:center;background:#FFD166;color:#3A2E28;
-    font-weight:700;font-size:12.5px;border-radius:11px;padding:11px;
-  }
-  .slot .tag-example{
-    position:absolute;top:12px;right:12px;
-    font-size:9.5px;letter-spacing:.04em;color:#BBD8CF;
-    border:1px dashed rgba(255,255,255,.35);border-radius:999px;padding:2px 7px;
-  }
-  .mini-promo{
-    display:flex;align-items:center;gap:10px;margin-top:10px;
-    background:#fff;border:1px dashed #E4CDBE;border-radius:14px;padding:11px 12px;
-  }
-  .mini-promo .ph{
-    width:44px;height:44px;border-radius:10px;flex:0 0 44px;
-    background:linear-gradient(135deg,#FFE0CD,#FFC9A9);
-    display:flex;align-items:center;justify-content:center;font-size:19px;
-  }
-  .mini-promo .txt{flex:1;min-width:0}
-  .mini-promo b{display:block;font-size:12.5px;letter-spacing:-.02em}
-  .mini-promo small{display:block;font-size:10.5px;color:var(--ink-3);margin-top:1px}
-  .mini-promo .btn{
-    font-size:10.5px;font-weight:700;color:var(--brand-deep);
-    border:1px solid #F3C9B4;border-radius:9px;padding:6px 9px;white-space:nowrap;
-  }
-
-  /* 검색 + 필터 */
-  .finder{padding:18px 16px 0}
   .search{
     display:flex;align-items:center;gap:8px;
     background:#fff;border:1px solid var(--line);border-radius:13px;
-    padding:11px 13px;box-shadow:var(--shadow);
+    padding:10px 13px;box-shadow:var(--shadow);
   }
+  .search .mag{font-size:14px;line-height:1;opacity:.55}
   .search input{
-    border:0;outline:0;background:none;width:100%;font-size:14px;letter-spacing:-.01em;
+    border:0;outline:0;background:none;width:100%;font-size:14px;letter-spacing:-.02em;
+    color:var(--ink);font-family:inherit;
   }
-  .search input::placeholder{color:#B7A79D}
-  .search .clear{font-size:15px;color:var(--ink-3);padding:0 2px}
-  .fgroup{margin-top:11px}
-  .fgroup .flabel{
-    font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;
-    margin:0 2px 6px;
-  }
-  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .chips::-webkit-scrollbar{display:none}
-  .chip-f{
-    flex:0 0 auto;font-size:12px;letter-spacing:-.02em;
-    background:#fff;border:1px solid var(--line);border-radius:999px;
-    padding:7px 12px;color:var(--ink-2);white-space:nowrap;transition:.12s;
-  }
-  .chip-f[aria-pressed="true"]{
-    background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600;
-  }
+  .search input::placeholder{color:#BCA99E}
+  .search .clear{font-size:14px;color:var(--ink-3);padding:0 2px;border:0;background:none}
   .result{
     display:flex;align-items:baseline;justify-content:space-between;
-    margin:16px 2px 9px;font-size:11.5px;color:var(--ink-3);
+    margin:9px 3px 0;font-size:11px;color:var(--ink-3);letter-spacing:-.02em;
   }
-  .result b{color:var(--ink);font-size:12.5px}
+  .result b{color:var(--ink);font-size:12px;font-weight:700}
+  .result .sort{font-size:10.5px;color:var(--ink-3)}
+  .result .sort b{color:var(--brand-deep);font-size:10.5px}
 
-  /* 카드 */
-  .list{padding:0 16px 8px;display:flex;flex-direction:column;gap:11px}
+  /* 카드 리스트 */
+  .list{padding:2px 16px 8px;display:flex;flex-direction:column;gap:8px}
   .card{
-    display:flex;gap:0;background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:11px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:8px 11px 8px 8px;box-shadow:var(--shadow);
+    transition:transform .12s ease, box-shadow .12s ease;
   }
+  .card:active{transform:scale(.988)}
   .thumb{
-    flex:0 0 92px;display:flex;align-items:center;justify-content:center;
-    font-size:30px;position:relative;
+    flex:0 0 88px;width:88px;height:88px;border-radius:12px;overflow:hidden;
+    background:linear-gradient(145deg,#FBE8DC,#F3D6C5);display:block;
   }
-  .thumb:after{
-    content:"숙소 사진";position:absolute;bottom:7px;left:0;right:0;
-    text-align:center;font-size:9px;color:rgba(255,255,255,.9);letter-spacing:.02em;
+  .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .txt{flex:1;min-width:0;display:block}
+  .num {
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.01em;
+    color:var(--brand-deep);background:var(--peach);border-radius:5px;padding:1px 5px;
   }
-  .t-hot{background:linear-gradient(150deg,#6E8F86,#3E5F57)}
-  .t-pool{background:linear-gradient(150deg,#7FB4C9,#4A7F97)}
-  .t-resort{background:linear-gradient(150deg,#B79A7C,#8A6E56)}
-  .body{flex:1;min-width:0;padding:12px 12px 11px}
-  .row1{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
-  .num{font-size:11px;font-weight:700;color:var(--brand-deep);background:var(--peach);border-radius:6px;padding:2px 6px}
-  .tag{font-size:10px;letter-spacing:-.01em;border-radius:6px;padding:2px 6px;border:1px solid var(--line);color:var(--ink-2);background:#FDFAF7}
-  .tag.theme{color:#2F6B5E;border-color:#D9E8E2;background:#F3FAF7}
-  .card h3{
-    margin:0 0 3px;font-size:14.5px;letter-spacing:-.03em;line-height:1.32;
-    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  .ttl{
+    display:block;margin-top:5px;font-size:14.5px;font-weight:700;
+    letter-spacing:-.035em;line-height:1.32;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
   }
-  .feat{margin:0 0 8px;font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em;line-height:1.45}
-  .price{margin-bottom:9px;line-height:1.3}
-  .price strong{display:block;font-size:14.5px;letter-spacing:-.03em}
-  .price span{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px;letter-spacing:-.01em}
-  .cta{
-    display:block;text-align:center;font-size:12px;font-weight:700;letter-spacing:-.01em;
-    color:#fff;background:linear-gradient(135deg,#E8663C,#F0834F);
-    border-radius:10px;padding:9px;
-  }
-  .cta:active{filter:brightness(.96)}
+  .go{flex:0 0 10px;color:#D2C0B4;font-size:19px;line-height:1;font-weight:400}
+
   .empty{
-    text-align:center;color:var(--ink-3);font-size:12.5px;
-    padding:34px 16px;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+    text-align:center;color:var(--ink-3);font-size:12.5px;line-height:1.6;
+    padding:32px 16px;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
   }
   .empty b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:4px}
+  .top-link{
+    display:block;text-align:center;margin:14px auto 0;font-size:11.5px;color:var(--ink-3);
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 0;width:120px;
+  }
 
   /* 푸터 */
-  footer{padding:20px 18px 34px;color:var(--ink-3);font-size:10.5px;line-height:1.65;letter-spacing:-.01em}
-  footer .fline{border-top:1px solid var(--line);margin:0 0 14px}
+  footer{padding:20px 18px 10px;color:var(--ink-3);font-size:10.5px;line-height:1.7;letter-spacing:-.01em}
+  footer .fline{border-top:1px solid var(--line);margin:0 0 13px}
   footer strong{color:var(--ink-2)}
   footer a{color:var(--brand-deep);font-weight:600}
-  .foot-brand{font-size:12px;font-weight:700;color:var(--ink-2);margin-top:14px;letter-spacing:-.02em}
+  .foot-brand{font-size:11.5px;font-weight:700;color:var(--ink-2);margin-top:12px;letter-spacing:-.02em}
+
+  @media (max-width:360px){
+    .thumb{flex-basis:76px;width:76px;height:76px}
+    .ttl{font-size:13.5px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="notice">* 쿠팡파트너스·제휴 활동으로 일정액의 수수료를 제공받습니다.</div>
+  <div class="notice">* 쿠팡파트너스·세시간전 제휴 활동으로 일정액의 수수료를 제공받습니다.</div>
 
   <header class="hero">
     <div class="avatar" aria-hidden="true">🏡</div>
     <h1 class="brand">고고나영</h1>
-    <p class="tagline">4인 가족이 진짜 갈 만한 숙소만 골라 소개해요</p>
+    <p class="tagline">온 가족이 만족하는 숙소만 골라 소개해요</p>
     <div class="meta">
       <span>@gogo.nayoung</span>
-      <span>키즈풀빌라 · 가족숙소</span>
-      <span>아이랑 여행</span>
+      <span>풀빌라 · 온천 · 독채 · 키즈풀</span>
+      <span>36편</span>
     </div>
   </header>
 
   <section class="actions" aria-label="바로가기">
     <a class="act main" href="https://open.kakao.com/o/ggorkmZi" target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true">🔔</span>
-      <span class="label">4인 가족숙소 특가 알림방<span class="sub">취소표·특가만 따로 받아보세요</span></span>
+      <span class="label"><b>4인숙소 특가 알림방</b><small>취소표·특가만 따로 받아보세요</small></span>
     </a>
     <a class="act" href="https://influencers.coupang.com/s/gogonayoung" target="_blank" rel="noopener sponsored">
-      <span class="ico" aria-hidden="true">🎫</span>
-      <span class="label">숙소 할인쿠폰 모음<span class="sub">쿠팡 숙소 특가</span></span>
-    </a>
-    <a class="act dim" href="#blog-note">
-      <span class="ico" aria-hidden="true">📝</span>
-      <span class="label">고고나영 블로그<span class="sub">준비중 · 예시</span></span>
+      <span class="ico" aria-hidden="true">🎫</span><span>쿠팡 숙소 특가</span>
     </a>
     <a class="act" href="mailto:gogonayoung.mom@gmail.com">
-      <span class="ico" aria-hidden="true">💌</span>
-      <span class="label">숙소 협찬·제휴 문의<span class="sub">메일로 보내기</span></span>
+      <span class="ico" aria-hidden="true">💌</span><span>협찬·제휴 문의</span>
     </a>
-  </section>
-
-  <section class="promo" aria-label="파트너십·추천 특가">
-    <div class="promo-head">
-      <h2>지금 이 자리 · 광고</h2>
-    </div>
-    <div class="slot">
-      <span class="tag-example">시안 예시</span>
-      <span class="chip">월정액 파트너십</span>
-      <h3>우리 숙소를<br>이 자리에 고정 노출</h3>
-      <p>아이 또래 엄마들이 링크허브 첫 화면에서 가장 먼저 보는 자리예요.</p>
-      <ul>
-        <li>첫 화면 상단 고정 · 스크롤과 상관없이 노출</li>
-        <li>숙소 카드와 같은 톤으로 제작 (사진 교체 가능)</li>
-        <li>월 단위 계약 · 성과 리포트 제공</li>
-      </ul>
-      <a class="go" href="mailto:gogonayoung.mom@gmail.com?subject=%5B%EA%B3%A0%EA%B3%A0%EB%82%98%EC%98%81%5D%20%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8B%AD%20%EB%AC%B8%EC%9D%98">파트너십 문의하기 →</a>
-    </div>
-    <div class="mini-promo">
-      <div class="ph" aria-hidden="true">⏰</div>
-      <div class="txt">
-        <b>오늘의 추천 특가</b>
-        <small>파트너 숙소 특가 노출 (예시)</small>
-      </div>
-      <span class="btn">예시</span>
-    </div>
   </section>
 
   <section class="finder" aria-label="숙소 찾기">
     <div class="search">
-      <span aria-hidden="true">🔍</span>
+      <span class="mag" aria-hidden="true">🔍</span>
       <input id="q" type="search" inputmode="search" autocomplete="off"
-             placeholder="숙소 이름·지역·특징으로 검색" aria-label="숙소 검색">
+             placeholder="숙소 번호·지역·특징으로 검색" aria-label="숙소 번호·지역·특징으로 검색">
       <button class="clear" id="clearBtn" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
-
-    <div class="fgroup">
-      <p class="flabel">아이 나이</p>
-      <div class="chips" id="f-age" role="group" aria-label="아이 나이 필터">
-        <button class="chip-f" type="button" data-k="age" data-v="all" aria-pressed="true">전체</button>
-        <button class="chip-f" type="button" data-k="age" data-v="infant" aria-pressed="false">영유아 (0~3세)</button>
-        <button class="chip-f" type="button" data-k="age" data-v="kid" aria-pressed="false">유치·초등 (4~7세+)</button>
-      </div>
-    </div>
-
-    <div class="fgroup">
-      <p class="flabel">지역</p>
-      <div class="chips" id="f-region" role="group" aria-label="지역 필터">
-        <button class="chip-f" type="button" data-k="region" data-v="all" aria-pressed="true">전체</button>
-        <button class="chip-f" type="button" data-k="region" data-v="강원" aria-pressed="false">강원</button>
-        <button class="chip-f" type="button" data-k="region" data-v="충청" aria-pressed="false">충청</button>
-        <button class="chip-f" type="button" data-k="region" data-v="경상·부산" aria-pressed="false">경상·부산</button>
-        <button class="chip-f" type="button" data-k="region" data-v="경기·인천" aria-pressed="false">경기·인천</button>
-      </div>
-    </div>
-
-    <div class="fgroup">
-      <p class="flabel">테마</p>
-      <div class="chips" id="f-theme" role="group" aria-label="테마 필터">
-        <button class="chip-f" type="button" data-k="theme" data-v="all" aria-pressed="true">전체</button>
-        <button class="chip-f" type="button" data-k="theme" data-v="온천·스파" aria-pressed="false">온천·스파</button>
-        <button class="chip-f" type="button" data-k="theme" data-v="키즈풀·물놀이" aria-pressed="false">키즈풀·물놀이</button>
-        <button class="chip-f" type="button" data-k="theme" data-v="리조트·호텔" aria-pressed="false">리조트·호텔</button>
-      </div>
-    </div>
-
     <div class="result">
-      <span>숙소 <b id="count">0</b>곳</span>
-      <span>가격은 4인 1박 기준</span>
+      <span>전체 <b id="count">36</b>편</span>
+      <span class="sort"><b>최신순</b> · 아래로 갈수록 예전 편</span>
     </div>
   </section>
 
-  <main class="list" id="list" aria-live="polite"></main>
+  <main class="list" id="list" aria-live="polite">
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=cc-7dCBbQ8jy4AGjcXiD-drn7BflKcJSYRCTyXvxmiSdJj7Jud_7OrROEROOW-FdTKl2MBiV0A6zCIz4fLMKMyAom66rTBw6LJh3K5lWqYJNObmm8q9EOQCStg9OQPy3OcdiAWw7gN8yKSyB2nBET54kyO3sFkpVjjSILhSYTju70j7F5nEZGw-akGJ_vQ==" target="_blank" rel="noopener sponsored" aria-label="033번 아들 샤워 도와주는 가족 리조트 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/033.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[033]</span>
+          <span class="ttl">아들 샤워 도와주는 가족 리조트</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=QjpuuElmDcrjthobQsbbXBJZjgJiiPX1ysI06sKDBBZHkZHTgoSUaRXIt5Ydx0F8c5aH1LiXB39huP6Ko3SJawUXmoCybWxXNVgOhrik-WjvZX7PHypkPgjej4xsTH2SoeElqn9m0erQIqCEUehLPNCY6Vyyl6yQulozDPac4dZAbVlt9KzAQc7mILW8sA==" target="_blank" rel="noopener sponsored" aria-label="32번 숲속 노천탕 프라이빗 가족풀 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/32.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[32]</span>
+          <span class="ttl">숲속 노천탕 프라이빗 가족풀</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=KHJVbSuyfGXsM-IrKN3JGDTilau4LZr1jrFdCxila4UPYZM9WdoAiWjsoZENeO0aynWzj1NxXJf89rJjacVXZfkmyr059Eb8mtKp_26Q9OlA9LkspjCynlDEOpPpmfOJWEe8-zwezrp2TpmbOXh88KPxEVE6qfHwCAw1D6mnKd9ipr3XDxC74o1MdYfDhw==" target="_blank" rel="noopener sponsored" aria-label="31번 🛁 방마다 가족탕 1박 8만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/31.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[31]</span>
+          <span class="ttl">🛁 방마다 가족탕 1박 8만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1011925" target="_blank" rel="noopener sponsored" aria-label="30번 🏊 방 안 온수풀 0원 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/30.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[30]</span>
+          <span class="ttl">🏊 방 안 온수풀 0원</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=Q9NvZw6rYNO8NED6Q_Fg2xcXW-xq6wKCPB_O6OkGbn4hCkT893EC5iXMzSynfmVLy80VMF8d7vKarbjVxj9NUvGZ1sMng_x4Um8eqHQrdRpcnNVKC2-akvmFpjX-7jazBOfNNKxG_rWHNpCMiRV6PS2dcPbmlYUkXqaG9iBIBWVqgy2jRrafqb9PfOTMSA==" target="_blank" rel="noopener sponsored" aria-label="29번 🎣 얼음낚시 4인 23만원 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/29.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[29]</span>
+          <span class="ttl">🎣 얼음낚시 4인 23만원</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=-87Ytqqc5S1O-a_P-2i1Ofz77AxK4nbiukUaY_RRewOMLGVnN2xcn2BErqKTAG8qYNuDgerQmX0kPBrOJcT8O5CYd1o6RCn3t8Yvo7J3iQ_D1zejBWpc4UZfWE7Oyqp-tcSS1OL61ofJnBeL1oLopmzyRPa8SPvYubb4SaTGwckkiUv_kq98MTuYYUzoNw==" target="_blank" rel="noopener sponsored" aria-label="28번 🏊 70m 온수풀 글램핑 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/28.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[28]</span>
+          <span class="ttl">🏊 70m 온수풀 글램핑</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=Fw2pYqJbzCRUBO1sF3bvWqBcrAMEP9w98ThpUIvzXFtLYgGK36nO2m21NnkYgIDV0UlOfwkC-q27JtcV6z3YkubaabpgTg14SJFlw18CGnxFgB09od-UEIxHbtx2HnA76j06qJ9VzHBBitkKxE6UKK9VTQ51I2QrS4FJU2ePoAv97WRRXO6l3JBW7pEa2w==" target="_blank" rel="noopener sponsored" aria-label="27번 ❄️ 눈썰매·온수풀 10만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/27.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[27]</span>
+          <span class="ttl">❄️ 눈썰매·온수풀 10만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=nJFoBYk0AR4hrdC3nGQbzhLA__VxXaQMwMc8ea_6yAM2IT2hAvsN8qLxI-IUGRUIuV8zzqG58S2aQQeyR_Kj_ElP_1MSHsXbIFqQ64CtTVRbPeEGyODiGj5x8c4fmA32ot0x_l0jdiZvPLkso5T6_TN64G5NLTjXg07U7ikepDvGIQIDldRciJdI0HErKg==" target="_blank" rel="noopener sponsored" aria-label="26번 ❄️ 겨울 4인 9만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/26.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[26]</span>
+          <span class="ttl">❄️ 겨울 4인 9만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=-CqsTlTJwJ9SbiwQ-JPXKzRySCVgrSDG9JdMA55CYOeYBjD7bi8JB9bNpEXZxcI7InKMZMJlpQq_HGsbsZMvNPkTv_XC1MQuZeNxY5YuXwpVgbhNBJ17nUCSyIJnnLigs6RD7OXiKjQG3l8vXl2Nhjed7ormp0VLpQ5cmDUeHRvPeKNA28OYX-cEJG_Q9w==" target="_blank" rel="noopener sponsored" aria-label="25번 ♨️ 1~2월 4인 10만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/25.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[25]</span>
+          <span class="ttl">♨️ 1~2월 4인 10만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1011004" target="_blank" rel="noopener sponsored" aria-label="25-1번 🔥 12월 잔여특가 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/25-1.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[25-1]</span>
+          <span class="ttl">🔥 12월 잔여특가</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=-fL4p0-BybWPP6ul-e4RB8IVJQzMdUpEXb7v7iHoVbpYVYeYyrmo8Cfvw5cuY_vNF78G0F2kmfegbzfudr3SH4TMX-xRmvicjYehYLuDifKcXlcFyqlJ3hSiCvtylBKeSOBowF5CGMlgYwa-k1J7Sv2LvCyWYOTWPxxlEqTqSJlgQKPFiGebxtMJkEdEYg==" target="_blank" rel="noopener sponsored" aria-label="24번 ♨️ 4인 7만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/24.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[24]</span>
+          <span class="ttl">♨️ 4인 7만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/969102" target="_blank" rel="noopener sponsored" aria-label="24-1번 🔥 12월 잔여특가 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/24-1.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[24-1]</span>
+          <span class="ttl">🔥 12월 잔여특가</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=9oT2g704uVYJ8jub9kqZR4evr98FZSTAbIUYl5iW6IsH8abjphhSBy1tmGdpxHgDeWUrKYoRsNqPie2EXqyArJrl1znWWE8OIhgD_KMK8gqZbYpWEqpQ4gyy8wR96_X8tVBEJg_qvvZSVGrs0z1xyuCsYhEdmMUpI4FM-h7mKcD0UPT7hYfBCbBQZyXq9Q==" target="_blank" rel="noopener sponsored" aria-label="23번 🏡 서울 6인 10만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/23.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[23]</span>
+          <span class="ttl">🏡 서울 6인 10만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=qKzStQWfK5732H7gqATCR68nZTX4erSkWKVH-o1_OMLM1LuAf_Mp58CK5RE6rUyKS_wxLw47KcZQMybSOn9BkGw26mQrYMx7qYvptGOtptUs6B9nc-CC4jmBeYZnsIbVOBGYFiTFZgiNZbVhje6FtHboiJ0KEEsLqpTKeUWibhRiZ_9FiPDzexf_q0uD6A==" target="_blank" rel="noopener sponsored" aria-label="22번 🎄 크리스마스 12만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/22.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[22]</span>
+          <span class="ttl">🎄 크리스마스 12만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/969105" target="_blank" rel="noopener sponsored" aria-label="22-1번 🔥 12월 잔여특가 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/22-1.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[22-1]</span>
+          <span class="ttl">🔥 12월 잔여특가</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=rbRTxPpBBSikMurYreWfHjZeyQS2sEeR5sZQsEcSHWK2-3-NDEvbF7tAC1mn96_FUpsIo7i2SK5vStY9tlnHsv510T4KvEfItP_161B3qLulg03dlSeJ5yeAorQLUlemA6lfzM5JjOk3wil20KP2oqeDrQxf4sTM7RCEd0nh1tGcHkWUxGc0LIOZQID4sw==" target="_blank" rel="noopener sponsored" aria-label="21번 ♨️ 유황온천 9만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/21.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[21]</span>
+          <span class="ttl">♨️ 유황온천 9만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=OzMcYNdVR8od19QBO9P4urCO6ecdZ25ApB-WVTTYz-zBvmJfiB_bJvOldf1tImtMzOgmfJTqU2WAF4eJeGwikspIx9tLpNY6LfTI13vXLA0gzyG8dSfH4_pHj8xg6SkYuD-n1_F8-V92_NEe2lY0DIrsMHZMvZnJZ2GGSM9oIxb6qsH4nRB3KHOIJ-k0eA==" target="_blank" rel="noopener sponsored" aria-label="20번 ♨️ 스위스 아닌 국내 온천 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/20.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[20]</span>
+          <span class="ttl">♨️ 스위스 아닌 국내 온천</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=uszQthS5Jww9ElCbugNtDmGBK1fRRwnXZuUb2qP_zyybo9fJtJYzNLPDJs1AzXoC0--ZqQGtIKhnldduNtLSBvrd0Qf6Y5-Ic8X5bbvy2xn784WlbDelKZyjGgjQQjuUMj2l-bj5KRdcIrAtqJcbKHQygNnee6RcKdgyu86YIE-JQa1m4wSfHxg4k8Z-5g==" target="_blank" rel="noopener sponsored" aria-label="19번 🏮 무료조식 8만원대 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/19.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[19]</span>
+          <span class="ttl">🏮 무료조식 8만원대</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=0Xic0F6GWfDlNWvK0SuIIfVigfY-UmrhxySbFvDXJLnUHNHIr8FDc46buI8yMEhITqr8-KzrWPBjHyDNwckpfxi2mi8mz0o97dP5aPhyD1SZseBIcxGO5kODHEsDpQ6I16YRPt9FIGTwWeYMgKsgkk60ZmDNgkRwBgR0i664fEmdVQ7HhLwv1pi1BZTtZg==" target="_blank" rel="noopener sponsored" aria-label="18번 ♨️ 4인 10만원 온천 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/18.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[18]</span>
+          <span class="ttl">♨️ 4인 10만원 온천</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=YcF6pW6yUAnMEJ9kYSa55ltzg-1CZjn5QMIQUYe244pAo0bjuIG0Fp4cGrSDeX3BVRoxhQKY-_dA5XGtWOvtj_tuaTG7IRPAa_K2h2YxisOgXSDIhXn2RubAyHZP35GmPLZNvTdJJc4nELw_MznCWT4qxHIIb2WQd-mh-OgFqi0uJhyy1jlcSJ-3jHllmA==" target="_blank" rel="noopener sponsored" aria-label="17번 ♨️ 파노라마 자쿠지 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/17.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[17]</span>
+          <span class="ttl">♨️ 파노라마 자쿠지</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=EjN8oNZmHGMonaAKEgw0X6BfRip8EamxzYJbtCAykY0YEoH1Ad_9ziq3eNnLm241L902mf_TLmpVw8fMu-Cm4rukgIAR6E6vqc8aCBWM1PRIlQb6_pMyA5le9Zf7k3vRssMoVh_slirULJ_LCr3VilSs8WKIeIrBV2HAmy09XRmOby_gFDwGPVagyZJntw==" target="_blank" rel="noopener sponsored" aria-label="16번 ♨️ 온천 리조트 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/16.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[16]</span>
+          <span class="ttl">♨️ 온천 리조트</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=OlNgEmAjULvwV5cHOrBYgwZaKXqfXx8JPiZ0yo_cUiUwqFKJ-URf_JabtWd2sSLUVM5UOnpHtYD5S5WYVI1tdoT92DnJW7faruxmq_9gCLFDWDs4EllQ-4i-NcKXIACcqqVtvxteGCENVJlU0BHg0vAhZSlanC3DB1UuAm5m2N3KxW8XKlo99XCa_DnIEg==" target="_blank" rel="noopener sponsored" aria-label="15번 🪵 아궁이 독채 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/15.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[15]</span>
+          <span class="ttl">🪵 아궁이 독채</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=KRrzQAhOQkryYIshKTh0AcmQCvpXxCG7gwIkRUkfcwPOWGqV8pod6NxrImPOBSbu5Es7Sa4aMcvllLCVw4zXGjyErEIs4rjFmXVxZsWnJ2XyOMUu_obVu4obNEzvfym5vkdysR22yxyWVxQuFudSMjthmb5ckwBSAXyV_qoi8FySY-iZ0fTIeNClpwyhWQ==" target="_blank" rel="noopener sponsored" aria-label="14번 💧 문 열면 폭포 한옥 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/14.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[14]</span>
+          <span class="ttl">💧 문 열면 폭포 한옥</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=ArD-Bjb-tYJF5e0sAqzX7VFsns0GOa2nMdnm4mXUz8W-oRvLLy-HXvv3okWdEUZLCEepsTblj1ArhrQI1SgNFaYOQZTkm5Ikwqaqh8ZQZnmJ8Pa7f0ymSWq66AXNorhjyTBsq6Nk3v31wW7HRu_J9KCA8eod3waGHb5FG36KeEaRCBk0O9gASawscfYEtQ==" target="_blank" rel="noopener sponsored" aria-label="13번 ♨️ 7만원대 노천탕 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/13.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[13]</span>
+          <span class="ttl">♨️ 7만원대 노천탕</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://link.coupang.com/a/iJzjaEWsJE" target="_blank" rel="noopener sponsored" aria-label="12번 ♨️ 유럽풍 온천 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/12.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[12]</span>
+          <span class="ttl">♨️ 유럽풍 온천</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=Ym9Qyu3TwWwRTxm7Yhtk6x8lppZ4TLGY3ZZSziSF61TSTYNEEukAQCgLLvBV-hnhCpT9MDyZheSesDI1bvDj4X7ghQnHDPuNzO3exZv6FKpKrOKKEGmtv6TBc1P0NgTPQgkeHXZZhyvVzaHI7rWHtT6upRVh7bjLjPFMN_HFEoYvfk2o0wIAQw23" target="_blank" rel="noopener sponsored" aria-label="11번 🎣 테라스 낚시 펜션 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/11.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[11]</span>
+          <span class="ttl">🎣 테라스 낚시 펜션</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=kIo4dhHPGAf-Q6QDkG17CAmbf26NLvyP27y1rkyBxlXUR8bzfeB7e69Lrd9iMTsHs0OhvlJ5TlzxhHASQ4tUx1Nj3iSwvHKS7lZAIgIEC9aR0G4jt0cG1pHqsDRLLeWLR-RTHUfSS6YYDJtvtp3M13sUrqzFN3sQ9heFi45Zxbdp9hR5rwlEyCm9XdcWnw==" target="_blank" rel="noopener sponsored" aria-label="10번 놀이공원 키즈풀빌라 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/10.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[10]</span>
+          <span class="ttl">놀이공원 키즈풀빌라</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=sX95-SBZsT3mezresY4MYUq5Ro5FLmiC-67__Ss335EbVk6VRO5cOFOionYP_H4XCPcHbh92C876kVeLL9iDH9hcPNMP0AP3xlsh7YqCpSqYX-OfV31s1gtlZ4YZLgxspNePhYQ7xGcLSDjBHsbU7-o4KQhWsiwH3lSbWWLE_XTM8GyiHPSFSvON-8Yzlw==" target="_blank" rel="noopener sponsored" aria-label="009번 노천탕 카라반 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/009.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[009]</span>
+          <span class="ttl">노천탕 카라반</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=72Vp2ZyQj4xWLo4x72b75b8u_n01fwzYT1_raF_7ipSEGkiZY0fnDpt1_JPQFIrRUW3UgcWd0zdfU0nCJ7blJKORHkV6A72BTc6wimJRfoL74w3jp3Htemqn63IeixfeUHS2chpu14LisBqrlcUBdJ98A5qB75-jY8MIRow2sVlcX-iccM-IkELLS-Mlkg==" target="_blank" rel="noopener sponsored" aria-label="008번 야외 삼겹살 찜질방 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/008.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[008]</span>
+          <span class="ttl">야외 삼겹살 찜질방</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=0pS6s031WYwbwU5p0qGxSNMm7FmyDxfrg1lHXG_v-noKTbaF4yiG_rCyGXXPPHC7WVJ1LYcW-9OuohH6SniwQUNmLm9WjvLHi2muLCJ3hH-iPR0wj8IAxAYsBOxzAIl7vV7-KelJrKnsZScszEdRMYSQr8OKHnecTd56eDrt5KnqUWMLq2MPBYGIl1CWmA==" target="_blank" rel="noopener sponsored" aria-label="007번 테라스 낚시 펜션 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/007.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[007]</span>
+          <span class="ttl">테라스 낚시 펜션</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=FY6lVkHMM5B6qRX5FXQew3or7p-L_N7ebY_OifldEkCU4hW-n40O-V7c-Jju3ARcZwBQ4ZLRLME15M7WojJytkAfXfAmFTd5P2hUVpPUEdpOlDxH4USbaUkh1YPxYq5hkUDTgjsIIB_h2jYj-Tz81932GWwfKgGpqyLUE_ezbdb7atBRguVENZtjB1hknQ==" target="_blank" rel="noopener sponsored" aria-label="006번 서울 루프탑 노천탕 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/006.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[006]</span>
+          <span class="ttl">서울 루프탑 노천탕</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=hwvlEYAiT_CdsnPih6GoH2N15Wf17WevpeWeU7wS7R3c5vvdU8EqIppIq3MFtXVohtiuukXdlFhpRG6PW4JrCo46XEtPHnOJqMBnjqqkKHuBz_KLqYNEZFv9_TT1QcMibcxNZfr2GnBMCd1KzBzFgiLKBy8xmYU7bjUlxxmH1WAB5ULJW6ImFmXokn4YIQ==" target="_blank" rel="noopener sponsored" aria-label="005번 3가족 노천탕 한옥 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/005.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[005]</span>
+          <span class="ttl">3가족 노천탕 한옥</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://link.coupang.com/a/h3lXtw9CWy" target="_blank" rel="noopener sponsored" aria-label="004번 온천 워터파크 리조트 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/004.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[004]</span>
+          <span class="ttl">온천 워터파크 리조트</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=tuuZpxCnsVXbmOPJtph5ETc2kk6vZ6NxL3pfd3KAKsJxNi7F2bPFeR_2P8uS9KVoeLhXXvh1SKV3F9bJzKR10THwIyi8XKr71607ysEmBMxioKKwynm-24yxyiiFU5P5hPoqJEKtgrEJsDw5-kZs5PjqwcvNyBPgUWeZUHA_7BRorK7lin_xFjUzzAuGPg==" target="_blank" rel="noopener sponsored" aria-label="003번 10만원대 오션뷰 신상호텔 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/003.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[003]</span>
+          <span class="ttl">10만원대 오션뷰 신상호텔</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=L4laqAr9ygDFYOqhL_VfsXqQA1Df00501AabrIzMtwTmeTlhN96noWS4wu6BDpdNq1Af7frcsk9QMWv0UMxJ37Z7U38jy72O7CaJEOJVfUCPLfR8MrqtwcteeT4As15Oror-hoyyNsHawwYj2ZloVdnwzdRqgbCpJod9nbWx1MlWqFbfkvkaBgd06lHTTw==" target="_blank" rel="noopener sponsored" aria-label="002번 촌캉스 숙소 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/002.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[002]</span>
+          <span class="ttl">촌캉스 숙소</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+      <a class="card" href="https://influencers.coupang.com/s/gogonayoung?track=kQYQI6rQlAuunenXkT4UoVLZtrLTgx7etkw0wkuhN1Kj6uKYYkb3VMiANzziQwe-PicjOuWjcAqVPzSw2ulb0IzyDQoKoMI_k2IdNQXuCtjxO7b2oTDd_P8F1qNEi642dIsrsEumF9J7KLbJLtWmEJvtrm08T5PX5VOk5VXMug7ItcYQ4rxup7mXXXwdVg==" target="_blank" rel="noopener sponsored" aria-label="001번 도심 온천풀 숙소 예약 화면 열기">
+        <span class="thumb"><img src="thumbs/001.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span>
+        <span class="txt">
+          <span class="num">[001]</span>
+          <span class="ttl">도심 온천풀 숙소</span>
+        </span>
+        <span class="go" aria-hidden="true">&#8250;</span>
+      </a>
+  </main>
 
-  <footer id="blog-note">
+  <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+
+  <footer>
     <div class="fline"></div>
-    <p><strong>고고나영</strong>은 쿠팡파트너스·여기어때 등 제휴 활동의 일환으로 일정액의 수수료를 제공받습니다. 카드를 누르면 쿠팡 인플루언서 스토어로 이동합니다.</p>
-    <p>표시한 가격은 2026년 11~12월 예약 화면에서 직접 확인한 최저가 대역이고, 날짜·객실·인원에 따라 달라집니다. 최신 요금은 링크 안에서 확인해 주세요.</p>
-    <p>블로그는 준비 중입니다. 협찬·제휴 문의: <a href="mailto:gogonayoung.mom@gmail.com">gogonayoung.mom@gmail.com</a></p>
+    <p><strong>고고나영</strong>은 쿠팡파트너스·세시간전 제휴 활동의 일환으로 일정액의 수수료를 제공받습니다. 카드를 누르면 쿠팡 인플루언서 스토어 또는 여기어때 예약 화면으로 이동합니다.</p>
+    <p>카드에 적힌 금액은 각 편 제목에 적어 둔 가격 대역이고, 날짜·객실·인원에 따라 달라집니다. 최신 요금은 링크 안에서 확인해 주세요.</p>
+    <p>협찬·제휴 문의: <a href="mailto:gogonayoung.mom@gmail.com">gogonayoung.mom@gmail.com</a></p>
     <p class="foot-brand">© 고고나영 · 아이랑 갈 만한 숙소만</p>
   </footer>
 </div>
@@ -339,140 +493,47 @@
 <script>
 (function(){
   "use strict";
-  var STORE = "https://influencers.coupang.com/s/gogonayoung";
+  // 인포크(gogo.nayoung) 썸네일 제목·번호 그대로, 표시 순서 = 최신순(033 → 001)
+  var DATA = [{"n": "033", "t": "아들 샤워 도와주는 가족 리조트"}, {"n": "32", "t": "숲속 노천탕 프라이빗 가족풀"}, {"n": "31", "t": "🛁 방마다 가족탕 1박 8만원대"}, {"n": "30", "t": "🏊 방 안 온수풀 0원"}, {"n": "29", "t": "🎣 얼음낚시 4인 23만원"}, {"n": "28", "t": "🏊 70m 온수풀 글램핑"}, {"n": "27", "t": "❄️ 눈썰매·온수풀 10만원대"}, {"n": "26", "t": "❄️ 겨울 4인 9만원대"}, {"n": "25", "t": "♨️ 1~2월 4인 10만원대"}, {"n": "25-1", "t": "🔥 12월 잔여특가"}, {"n": "24", "t": "♨️ 4인 7만원대"}, {"n": "24-1", "t": "🔥 12월 잔여특가"}, {"n": "23", "t": "🏡 서울 6인 10만원대"}, {"n": "22", "t": "🎄 크리스마스 12만원대"}, {"n": "22-1", "t": "🔥 12월 잔여특가"}, {"n": "21", "t": "♨️ 유황온천 9만원대"}, {"n": "20", "t": "♨️ 스위스 아닌 국내 온천"}, {"n": "19", "t": "🏮 무료조식 8만원대"}, {"n": "18", "t": "♨️ 4인 10만원 온천"}, {"n": "17", "t": "♨️ 파노라마 자쿠지"}, {"n": "16", "t": "♨️ 온천 리조트"}, {"n": "15", "t": "🪵 아궁이 독채"}, {"n": "14", "t": "💧 문 열면 폭포 한옥"}, {"n": "13", "t": "♨️ 7만원대 노천탕"}, {"n": "12", "t": "♨️ 유럽풍 온천"}, {"n": "11", "t": "🎣 테라스 낚시 펜션"}, {"n": "10", "t": "놀이공원 키즈풀빌라"}, {"n": "009", "t": "노천탕 카라반"}, {"n": "008", "t": "야외 삼겹살 찜질방"}, {"n": "007", "t": "테라스 낚시 펜션"}, {"n": "006", "t": "서울 루프탑 노천탕"}, {"n": "005", "t": "3가족 노천탕 한옥"}, {"n": "004", "t": "온천 워터파크 리조트"}, {"n": "003", "t": "10만원대 오션뷰 신상호텔"}, {"n": "002", "t": "촌캉스 숙소"}, {"n": "001", "t": "도심 온천풀 숙소"}];
 
-  var DATA = [
-    {
-      n: "32", name: "포레스트 리솜 해브나인 스파", area: "제천", region: "충청",
-      theme: "온천·스파", thumb: "hot", icon: "♨️", ages: ["kid"],
-      feat: "비 오는 날 더 좋은 숲속 돌 노천탕 · 스톤스파는 한 팀씩 (수영복 입고 가족이 같이)",
-      price: "1박 20만 원대", basis: "4인 기준 · 7세 미만 무료"
-    },
-    {
-      n: "31", name: "울산 상상플레이 키즈호텔", area: "울산", region: "경상·부산",
-      theme: "키즈풀·물놀이", thumb: "pool", icon: "🛁", ages: ["infant","kid"],
-      feat: "방마다 개별 가족탕(천연 암반수) · 온수 추가금 0원 · 방마다 벙커침대·미끄럼틀",
-      price: "1박 8만 원대부터", basis: "기준 3인 · 최대 5인"
-    },
-    {
-      n: "30", name: "가평 플로팅웨일 라군 풀빌라", area: "가평", region: "경기·인천",
-      theme: "키즈풀·물놀이", thumb: "pool", icon: "🏊", ages: ["infant","kid"],
-      feat: "객실 안 실내 온수풀(28~30도) · 넷이 가도 추가요금 0원 · 복층 독채",
-      price: "1박 20만 원대 초반", basis: "4인 기준 · 최대 6인"
-    },
-    {
-      n: "27", name: "켄싱턴호텔 평창", area: "평창", region: "강원",
-      theme: "리조트·호텔", thumb: "resort", icon: "🏨", ages: ["infant","kid"],
-      feat: "겨울엔 프렌치가든이 눈썰매장 · 실내 온수풀·유아풀·키즈월드 한 건물",
-      price: "1박 10만 원대", basis: "4인 기준 (패밀리 트윈)"
-    },
-    {
-      n: "24", name: "휘닉스 리조트 평창", area: "평창", region: "강원",
-      theme: "온천·스파", thumb: "hot", icon: "♨️", ages: ["infant"],
-      feat: "지하 700m 광천수 온천탕에 유아풀·유수풀 · 객실 창밖은 설산",
-      price: "1박 7만 원대", basis: "4인 기준 · 최대 4인"
-    },
-    {
-      n: "26", name: "하이원리조트", area: "정선", region: "강원",
-      theme: "리조트·호텔", thumb: "resort", icon: "🎄", ages: ["kid"],
-      feat: "리조트 안 대형 트리·포토존 · 온수풀 · 더블+온돌 4인 객실",
-      price: "1박 9만 원대", basis: "4인 기준 (평일 91,000원)"
-    },
-    {
-      n: "25", name: "울진 덕구온천콘도", area: "울진", region: "경상·부산",
-      theme: "온천·스파", thumb: "hot", icon: "♨️", ages: ["infant","kid"],
-      feat: "42.4℃ 자연용출 온천 + 실내 스파월드(분수 풀) · 22평 4인 객실",
-      price: "1박 10만 원대", basis: "4인 기준 · 최대 4인"
-    },
-    {
-      n: "21", name: "양평 쉐르빌 온천 관광 호텔", area: "양평", region: "경기·인천",
-      theme: "온천·스파", thumb: "hot", icon: "♨️", ages: ["kid"],
-      feat: "100% 천연 유황온천 사우나·노천탕 · 객실에서 남한강·정원 뷰",
-      price: "1박 9만 원대", basis: "4인 기준 · 최대 5인"
-    },
-    {
-      n: "13", name: "초정약수 세종스파텔", area: "청주", region: "충청",
-      theme: "온천·스파", thumb: "hot", icon: "🛀", ages: ["kid"],
-      feat: "탄산온천 + 장작 한증막 + 노천탕을 한 번에 · 5~7세랑 가기 좋은",
-      price: "1박 7만 원대", basis: "4인 기준"
-    }
-  ];
-
-  var state = { age:"all", region:"all", theme:"all", q:"" };
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#list .card"));
   var listEl = document.getElementById("list");
   var countEl = document.getElementById("count");
   var qEl = document.getElementById("q");
   var clearBtn = document.getElementById("clearBtn");
+  var emptyEl = null;
 
-  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
-    return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
-  }); }
-
-  function matches(d){
-    if (state.age !== "all" && d.ages.indexOf(state.age) === -1) return false;
-    if (state.region !== "all" && d.region !== state.region) return false;
-    if (state.theme !== "all" && d.theme !== state.theme) return false;
-    if (state.q){
-      var hay = (d.n + " " + d.name + " " + d.area + " " + d.region + " " + d.theme + " " + d.feat).toLowerCase();
-      if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
-    }
-    return true;
-  }
-
-  function card(d){
-    var tags =
-      '<span class="tag">' + esc(d.region) + ' · ' + esc(d.area) + '</span>' +
-      '<span class="tag theme">' + esc(d.theme) + '</span>';
-    return '' +
-      '<article class="card">' +
-        '<div class="thumb t-' + esc(d.thumb) + '" aria-hidden="true">' + d.icon + '</div>' +
-        '<div class="body">' +
-          '<div class="row1"><span class="num">[' + esc(d.n) + ']</span>' + tags + '</div>' +
-          '<h3>' + esc(d.name) + '</h3>' +
-          '<p class="feat">' + esc(d.feat) + '</p>' +
-          '<div class="price"><strong>' + esc(d.price) + '</strong><span>' + esc(d.basis) + '</span></div>' +
-          '<a class="cta" href="' + STORE + '" target="_blank" rel="noopener sponsored" ' +
-             'aria-label="' + esc(d.name) + ' 최저가·예약 보기">최저가·예약 보기 →</a>' +
-        '</div>' +
-      '</article>';
-  }
-
-  function render(){
-    var out = DATA.filter(matches);
-    countEl.textContent = out.length;
-    if (!out.length){
-      listEl.innerHTML = '<div class="empty"><b>조건에 맞는 숙소가 아직 없어요</b>' +
-        '필터를 하나씩 풀어 보시거나, 알림방에서 새 숙소를 먼저 받아보세요.</div>';
-      return;
-    }
-    listEl.innerHTML = out.map(card).join("");
-  }
-
-  function bind(groupId){
-    var box = document.getElementById(groupId);
-    box.addEventListener("click", function(e){
-      var btn = e.target.closest("button[data-k]");
-      if (!btn) return;
-      var k = btn.dataset.k, v = btn.dataset.v;
-      state[k] = v;
-      Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
-      render();
+  function apply(q){
+    q = (q || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c, i){
+      var d = DATA[i];
+      var hay = (d.n + " " + d.t + " " + d.t.replace(/\s+/g, "")).toLowerCase();
+      var ok = !q || hay.indexOf(q) !== -1;
+      c.style.display = ok ? "" : "none";
+      if (ok) shown++;
     });
+    countEl.textContent = shown;
+    if (!shown){
+      if (!emptyEl){
+        emptyEl = document.createElement("div");
+        emptyEl.className = "empty";
+        emptyEl.innerHTML = "<b>그 번호·단어로는 못 찾았어요</b>번호만(예: 33) 또는 지역·특징 단어로 다시 찾아보세요.";
+        listEl.appendChild(emptyEl);
+      }
+      emptyEl.style.display = "";
+    } else if (emptyEl){
+      emptyEl.style.display = "none";
+    }
   }
-  bind("f-age"); bind("f-region"); bind("f-theme");
 
   qEl.addEventListener("input", function(){
-    state.q = qEl.value.trim();
-    clearBtn.hidden = !state.q;
-    render();
+    clearBtn.hidden = !qEl.value;
+    apply(qEl.value);
   });
   clearBtn.addEventListener("click", function(){
-    qEl.value = ""; state.q = ""; clearBtn.hidden = true; qEl.focus(); render();
+    qEl.value = ""; clearBtn.hidden = true; apply(""); qEl.focus();
   });
-
-  render();
 })();
 </script>
 </body>
