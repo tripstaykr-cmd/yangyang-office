@@ -4,7 +4,17 @@
 <script>
 var f=document.getElementById('f');
 var p=new URLSearchParams(location.search), y=parseInt(p.get('y')||'0',10);
-function go(){ try{ f.contentWindow.scrollTo(0,y); }catch(e){} }
-f.addEventListener('load',function(){ go(); setTimeout(go,250); });
+function go(){
+  try{
+    var d=f.contentDocument;
+    if(d && !d.getElementById('nosb')){
+      var st=d.createElement('style'); st.id='nosb';
+      st.textContent='html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0}html{scrollbar-width:none}';
+      d.head.appendChild(st);
+    }
+    f.contentWindow.scrollTo(0,y);
+  }catch(e){}
+}
+f.addEventListener('load',function(){ go(); setTimeout(go,300); });
 f.src='./index.html?v='+Date.now();
 </script></body></html>
